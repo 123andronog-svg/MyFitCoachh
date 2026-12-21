@@ -132,17 +132,12 @@ public class RegisterFragment extends Fragment {
                                 String userId = user.getUid();
                                 DatabaseReference ref = FirebaseDatabase.getInstance().getReference("users").child(userId);
                                 ref.child("username").setValue(username);
-                                ref.child("email").setValue(email);
                                 ref.child("weight").setValue(weight);
                                 ref.child("height").setValue(height);
                                 ref.child("age").setValue(age);
                                 ref.child("goal").setValue(goal);
 
-                                // 2. Also update Firebase User Display Name Profile
-                                UserProfileChangeRequest profileUpdates = new UserProfileChangeRequest.Builder()
-                                        .setDisplayName(username)
-                                        .build();
-                                user.updateProfile(profileUpdates);
+
                             }
 
                             Toast.makeText(getContext(), "Registration Successful", Toast.LENGTH_SHORT).show();
@@ -150,12 +145,8 @@ public class RegisterFragment extends Fragment {
                             // Transfer to MenuActivity
                             Intent intent = new Intent(getActivity(), MenuActivity.class);
                             startActivity(intent);
-                            if (getActivity() != null) {
-                                getActivity().finish();
-                            }
-                        } else {
-                            String errorMessage = task.getException() != null ? task.getException().getMessage() : "Registration failed.";
-                            Toast.makeText(getContext(), "Error: " + errorMessage, Toast.LENGTH_LONG).show();
+                            getActivity().finish();
+
                         }
                     }
                 });
