@@ -79,7 +79,7 @@
             android:id="@+id/etGoal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Fitness Goal"
+            android:hint="Steps Goal"
             android:inputType="text"
             android:layout_marginBottom="24dp" />
 
