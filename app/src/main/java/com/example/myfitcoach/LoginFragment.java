@@ -76,8 +76,8 @@ public class LoginFragment extends Fragment {
                         if (task.isSuccessful()) {
                             Toast.makeText(getContext(), "Login Successful", Toast.LENGTH_SHORT).show();
 
-                            // Transfer to MenuActivity
-                            Intent intent = new Intent(getActivity(), MenuActivity.class);
+                            // Transfer to WalkingActivity after login
+                            Intent intent = new Intent(getActivity(), WalkingActivity.class);
                             startActivity(intent);
                             if (getActivity() != null) {
                                 getActivity().finish();

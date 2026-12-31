@@ -14,6 +14,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
@@ -138,14 +139,19 @@ public class RegisterFragment extends Fragment {
                                 ref.child("goal").setValue(goal);
 
 
+                                // Sign out user so they log in through the login screen
+                                mAuth.signOut();
                             }
 
-                            Toast.makeText(getContext(), "Registration Successful", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(getContext(), "Registration Successful! Please log in.", Toast.LENGTH_SHORT).show();
 
-                            // Transfer to MenuActivity
-                            Intent intent = new Intent(getActivity(), MenuActivity.class);
-                            startActivity(intent);
-                            getActivity().finish();
+                            // Switch to Login tab (index 1) in MainActivity
+                            if (getActivity() != null) {
+                                ViewPager2 viewPager = getActivity().findViewById(R.id.viewPager);
+                                if (viewPager != null) {
+                                    viewPager.setCurrentItem(1);
+                                }
+                            }
 
                         }
                     }

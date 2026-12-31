@@ -21,7 +21,7 @@ public class MainActivity extends AppCompatActivity {
         // Check if user is already logged in
         FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
         if (currentUser != null) {
-            Intent intent = new Intent(MainActivity.this, MenuActivity.class);
+            Intent intent = new Intent(MainActivity.this, WalkingActivity.class);
             startActivity(intent);
             finish();
             return;

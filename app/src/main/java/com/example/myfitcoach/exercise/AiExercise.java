@@ -69,32 +69,41 @@ public class AiExercise extends BasicExercise {
         ExecutorService executor = Executors.newSingleThreadExecutor();
         Handler mainHandler = new Handler(Looper.getMainLooper());
 
-        executor.execute(() -> {
-            try {
-                AiExercise result = askGeminiSync(apiKey, targetMuscle, userGoal);
+        executor.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final AiExercise result = askGeminiSync(apiKey, targetMuscle, userGoal);
 
-                // Save properties into this object
-                this.exName = result.getExName();
-                this.targetMuscle = result.getTargetMuscle();
-                this.video = result.getVideo();
-                this.sets = result.getSets();
-                this.reps = result.getReps();
-                this.strengthOrCardio = result.getStrengthOrCardio();
-                this.aiExplanation = result.getAiExplanation();
+                    // Save properties into this object
+                    exName = result.getExName();
+                    AiExercise.this.targetMuscle = result.getTargetMuscle();
+                    video = result.getVideo();
+                    sets = result.getSets();
+                    reps = result.getReps();
+                    strengthOrCardio = result.getStrengthOrCardio();
+                    aiExplanation = result.getAiExplanation();
 
-                mainHandler.post(() -> {
-                    if (callback != null) {
-                        callback.onSuccess(this);
-                    }
-                });
-            } catch (Exception e) {
-                mainHandler.post(() -> {
-                    if (callback != null) {
-                        callback.onError(e);
-                    }
-                });
-            } finally {
-                executor.shutdown();
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (callback != null) {
+                                callback.onSuccess(AiExercise.this);
+                            }
+                        }
+                    });
+                } catch (final Exception e) {
+                    mainHandler.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (callback != null) {
+                                callback.onError(e);
+                            }
+                        }
+                    });
+                } finally {
+                    executor.shutdown();
+                }
             }
         });
     }

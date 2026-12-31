@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Background accent circle -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:pathData="M50,5A45,45 0 1,0 50,95A45,45 0 1,0 50,5Z" />
+
+    <!-- Head -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M56,18A6,6 0 1,0 56,30A6,6 0 1,0 56,18Z" />
+
+    <!-- Torso / Body -->
+    <path
+        android:strokeColor="#1565C0"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,31 L48,56" />
+
+    <!-- Back Arm -->
+    <path
+        android:strokeColor="#1E88E5"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M53,35 L63,45 L58,55" />
+
+    <!-- Front Arm -->
+    <path
+        android:strokeColor="#1565C0"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M53,35 L40,46 L32,40" />
+
+    <!-- Back Leg -->
+    <path
+        android:strokeColor="#1E88E5"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48,56 L60,70 L68,82" />
+
+    <!-- Front Leg -->
+    <path
+        android:strokeColor="#1565C0"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M48,56 L36,70 L28,82" />
+
+    <!-- Ground Line -->
+    <path
+        android:strokeColor="#90CAF9"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M15,86 L85,86" />
+</vector>

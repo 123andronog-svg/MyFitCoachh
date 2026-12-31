@@ -17,6 +17,13 @@
         android:layout_marginBottom="32dp" />
 
     <Button
+        android:id="@+id/btnWalkingActivity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Walking Activity"
+        android:layout_marginBottom="16dp" />
+
+    <Button
         android:id="@+id/btnDisconnect"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

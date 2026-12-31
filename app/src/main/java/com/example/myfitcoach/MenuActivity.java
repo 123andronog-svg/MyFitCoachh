@@ -17,7 +17,16 @@ public class MenuActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_menu);
 
+        Button btnWalkingActivity = findViewById(R.id.btnWalkingActivity);
         Button btnDisconnect = findViewById(R.id.btnDisconnect);
+
+        btnWalkingActivity.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(MenuActivity.this, WalkingActivity.class);
+                startActivity(intent);
+            }
+        });
 
         btnDisconnect.setOnClickListener(new View.OnClickListener() {
             @Override
